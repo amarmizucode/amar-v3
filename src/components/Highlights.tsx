@@ -1,5 +1,4 @@
 import { Reveal } from "@/components/Reveal";
-import { RightArrow } from "@/components/Arrows";
 import { Eyebrow } from "@/components/Eyebrow";
 
 /**
@@ -20,13 +19,12 @@ export const NUMBERS = [
   { stat: "8", label: "books authored" },
 ];
 
-/* The award list. Each row leads to the award's own site; YES Bank's
-   Change Maker award is run through YES Foundation. */
+/* The award list, as plain rows: none of them link out. */
 const AWARDS = [
-  { title: "Fearless Photographers Award", href: "https://www.fearlessphotographers.com/" },
-  { title: "WPPI Award", href: "https://www.wppionline.com/" },
-  { title: "One Eyeland Award", href: "https://oneeyeland.com/" },
-  { title: "YES Bank Change Maker Award", href: "https://www.yesfoundation.in/" },
+  "Fearless Photographers Award",
+  "WPPI Award",
+  "One Eyeland Award",
+  "YES Bank Change Maker Award",
 ];
 
 /**
@@ -117,31 +115,18 @@ export function Recognition({ className = "py-20 md:py-28" }: { className?: stri
           </Reveal>
 
           {/* The footer navigation's rows — the dotted-rule li
-              (.footer_nav_li), the .footer_nav_text row inside it, the
-              .footer_hover_row interaction (fill inverts, label slides
-              right, the arrow eases in from its blur) — but at the type of
-              the section above: text-statement, the size and weight the
-              About statements are set in, in place of the nav's --f-h3 at
-              500. The arrow is the footer navigation's RightArrow, and the
-              row takes its inline padding so the inverted fill insets from
-              the label the same way. Each row is an anchor to the award's
-              site, opening in a new tab. The list's dotted top rule closes
-              the first row the way each row's own bottom rule does. */}
+              (.footer_nav_li) and the .footer_nav_text row inside it — but
+              at the type of the section above: text-statement, the size and
+              weight the About statements are set in, in place of the nav's
+              --f-h3 at 500. Plain text: the rows don't link anywhere and
+              take no hover. The list's dotted top rule closes the first row
+              the way each row's own bottom rule does. */}
           <ul className="border-t border-dotted border-rule">
-            {AWARDS.map((award) => (
-              <Reveal as="li" key={award.title} className="footer_nav_li">
-                <a
-                  href={award.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer_nav_text footer_hover_row about_type cursor-pointer !py-4 !text-statement md:!py-5"
-                >
-                  <span className="footer_hover_label">{award.title}</span>
-                  <span aria-hidden className="footer_nav_arrow">
-                    <RightArrow className="inline-arrow" />
-                  </span>
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+            {AWARDS.map((title) => (
+              <Reveal as="li" key={title} className="footer_nav_li">
+                <div className="footer_nav_text about_type !py-4 !text-statement md:!py-5">
+                  {title}
+                </div>
               </Reveal>
             ))}
           </ul>
