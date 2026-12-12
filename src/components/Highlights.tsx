@@ -14,7 +14,7 @@ import { Eyebrow } from "@/components/Eyebrow";
  */
 
 export const NUMBERS = [
-  { stat: "750+", label: "weddings photographed" },
+  { stat: "850+", label: "weddings photographed" },
   { stat: "22", label: "countries worked in" },
   { stat: "100+", label: "temples documented" },
   { stat: "8", label: "books authored" },
@@ -46,9 +46,6 @@ const PRESS_LOGO_SIDE = 50;
 
 /* The "Featured in" mastheads under the awards — off for now. */
 const SHOW_PRESS = false;
-
-/* The two intro sentences under the Recognition headline. */
-const SHOW_RECOGNITION_INTRO = true;
 
 /*
  * The press, as the mastheads themselves — the files under
@@ -99,41 +96,26 @@ export function InNumbers({ className = "py-20 md:py-28" }: { className?: string
  * the measure, monochrome, so the section stays type-first like the page
  * around it.
  */
-export function Recognition({ className = "pb-24 md:pb-36" }: { className?: string }) {
+export function Recognition({ className = "py-20 md:py-28" }: { className?: string }) {
   return (
-    <section id="recognition" className={`works shell ${className}`}>
+    // Its own section: an inverted band like About above it (on the home
+    // page), padded as Ventures is. -mt-px tucks it under the band above, so
+    // the smoother's fractional pixels never show a seam between them.
+    <section
+      id="recognition"
+      data-theme-section="invert"
+      className={`works -mt-px ${className}`}
+    >
       {/* Both labels are Selected work's eyebrow, so the section takes
-          `works` for the marker colour. Label, headline and the doc's two intro sentences (columns 5–7)
-          stacked over the award rows and mastheads (5–10), all starting on
-          the About statements' line above. All copy verbatim from the
-          document's AWARDS & RECOGNITION section. */}
-      <div className="grid-12 gap-y-10 md:gap-y-14">
-        {/* mt tops the section's own margin (mt-8 / md:mt-10 on the home
-            page) up to the About numbers' gap above them (mt-12 /
-            md:mt-16), so the figures sit centred. */}
-        <div className="col-span-12 mt-4 flex flex-col gap-3 md:col-start-5 md:col-span-3 md:mt-6 md:gap-4">
-          <Reveal>
-            <Eyebrow>Recognition</Eyebrow>
-          </Reveal>
-          <Reveal>
-            <h2 className="max-w-[18ch] text-[clamp(1.5rem,2.6vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
-              It&rsquo;s always lovely when the work gets appreciated
-            </h2>
-          </Reveal>
-          {/* Hidden for now — set SHOW_RECOGNITION_INTRO to true to restore it. */}
-          {SHOW_RECOGNITION_INTRO && (
-            <Reveal>
-              {/* The document's two sentences, set as one paragraph. */}
-              <p className="text-[17px] leading-[1.5] text-muted">
-                I&rsquo;ve been fortunate to receive recognition for my photography and filmmaking
-                over the years. It&rsquo;s encouraging, especially when the recognition comes for
-                projects that my team and I have spent so much time working on.
-              </p>
-            </Reveal>
-          )}
-        </div>
-
+          `works` for the marker colour. The label heads the award rows and
+          mastheads in one column (5–10), on the About statements' line,
+          parted from them by the Services eyebrow's gap (--ref-space-7). */}
+      <div className="shell grid-12">
         <div className="col-span-12 md:col-start-5 md:col-span-6">
+          <Reveal className="mb-(--ref-space-7)">
+            <Eyebrow as="h2">Recognition</Eyebrow>
+          </Reveal>
+
           {/* The footer navigation's rows — the dotted-rule li
               (.footer_nav_li), the .footer_nav_text row inside it, the
               .footer_hover_row interaction (fill inverts, label slides

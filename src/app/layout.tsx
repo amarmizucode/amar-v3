@@ -68,18 +68,13 @@ export const metadata: Metadata = {
     locale: "en_IN",
     description: DESCRIPTION,
   },
-  // Without the domain, Next would resolve the share image against
-  // localhost, so it is only declared once the domain is known.
+  // The share image is app/opengraph-image.png (with its .alt.txt), which
+  // Next adds to every route's tags itself. It needs metadataBase for an
+  // absolute URL — without the domain Next would resolve it against
+  // localhost — so the base and canonical links switch on with SITE_URL.
   ...(SITE_URL && {
     metadataBase: new URL(SITE_URL),
     alternates: { canonical: "./" },
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      locale: "en_IN",
-      description: DESCRIPTION,
-      images: [{ url: "/assets/amar-ramesh.jpg", alt: SITE_NAME }],
-    },
   }),
   twitter: { card: "summary_large_image" },
 };

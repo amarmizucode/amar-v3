@@ -270,7 +270,7 @@ export function Hero({ start }: { start: boolean }) {
                   <>
                     Documentaries
                     <br />
-                    short films
+                    Big Short Films
                   </>
                 }
               >
@@ -285,7 +285,7 @@ export function Hero({ start }: { start: boolean }) {
                   <>
                     Studio A, Mara Labs
                     <br />
-                    Big Short Films
+                    MIZU Backdrops
                   </>
                 }
               >
@@ -296,9 +296,9 @@ export function Hero({ start }: { start: boolean }) {
                 side="right"
                 note={
                   <>
-                    Camera was only
+                    Kanavu Fellowship
                     <br />
-                    the beginning
+                    Evolve
                   </>
                 }
               >

@@ -218,6 +218,8 @@ body {
  * moves #smooth-content), so fixed positioning holds, and nothing mounts.
  */
 body::after {
+  /* Hidden for now — delete this line to bring the grain back. */
+  display: none;
   content: "";
   position: fixed;
   inset: -50% 0 0 -50%;

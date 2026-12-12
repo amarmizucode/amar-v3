@@ -331,7 +331,7 @@ export default function Home() {
              portrait's hover read against it. `data-theme-section="invert"`
              flips the page's ramp onto it (dark on the light stops) and
              turns the bar to the inverted pair over it. ──────────────── */}
-        <section id="about" data-theme-section="invert" className="pt-20 pb-28 md:pt-32 md:pb-44">
+        <section id="about" data-theme-section="invert" className="pt-20 pb-20 md:pt-32 md:pb-28">
           <div className="shell grid-12 gap-y-10">
             {/* The portrait, left of the copy in a 4:5 frame with a slow
                 drift, held in view while the copy, numbers and awards scroll
@@ -432,12 +432,12 @@ export default function Home() {
               )}
             </div>
           </div>
-
-          {/* Featured in + Awards — shared with the About page, set inside
-              the band on its black, as far below the numbers as they sit
-              below the copy above them. */}
-          <Recognition className="mt-8 md:mt-10" />
         </section>
+
+        {/* ── Recognition — its own section, continuing About's inverted
+             band. About's bottom padding is the gap above it; its own
+             bottom padding is the one the band used to close on. ──────── */}
+        <Recognition className="pb-28 md:pb-44" />
 
         {/* ── Collaborations — the client marks as a slow marquee rather
              than a boxed grid: one continuous strip drifting across the
